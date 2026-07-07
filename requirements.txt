@@ -1,0 +1,5 @@
+PySide6>=6.7
+playwright>=1.45
+loguru>=0.7
+pytest>=8.0
+pyinstaller>=6.10
