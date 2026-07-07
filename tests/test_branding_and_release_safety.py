@@ -53,3 +53,15 @@ def test_release_artifacts_and_private_runtime_state_are_gitignored() -> None:
 
     for pattern in required_patterns:
         assert pattern in gitignore
+
+
+def test_github_release_publisher_uses_ephemeral_token_sources() -> None:
+    script = (PROJECT_ROOT / "scripts" / "publish_github_release.ps1").read_text(encoding="utf-8")
+
+    assert "GITHUB_TOKEN" in script
+    assert "GH_TOKEN" in script
+    assert "git credential fill" in script
+    assert "get-token.ps1" in script
+    assert ".extraHeader" in script
+    assert "uploads.github.com" in script
+    assert "dist\\packages\\DeepSeek Translation Studio-0.1.0.msi" in script

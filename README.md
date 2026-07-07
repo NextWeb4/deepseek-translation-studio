@@ -152,6 +152,14 @@ dist\packages\DeepSeek Conversation Capture-0.1.0-portable.zip
 
 portable 绿化包内的 `Start Portable.bat` 会把 `DST_APP_DATA_DIR` 指向同目录 `data\`，便于把登录态、SQLite 和日志留在 portable 文件夹中。MSI 安装包使用 WiX Toolset 生成，安装包属性包含作者、邮箱和个人网址。
 
+发布到 GitHub：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_release.ps1
+```
+
+该脚本会创建或复用 `https://github.com/NextWeb4/deepseek-translation-studio`，推送 `main` 和 `v0.1.0`，创建或更新 Release，并上传上述四个安装包资产。脚本只在运行时临时读取 `GITHUB_TOKEN`、`GH_TOKEN`、Git Credential Manager 或 Codex GitHub 集成 helper，不会把 token 写入仓库、remote 或日志。
+
 ## Prompt 模板编辑
 
 主窗口左侧包含“模板内容”编辑框。选择模板后可以直接修改内容，点击“保存模板”写入 SQLite。

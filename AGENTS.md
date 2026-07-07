@@ -21,6 +21,7 @@
 ## 4. 构建命令
 - 使用 `python scripts\build_exe.py` 构建 Windows exe。
 - 使用 `python scripts\build_conversation_exe.py` 构建剥离版 `DeepSeek Conversation Capture`。
+- 使用 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_release.ps1` 发布到 GitHub；该脚本必须只从 `GITHUB_TOKEN`、`GH_TOKEN`、Git Credential Manager 或 Codex GitHub 集成 helper 临时读取 token，不得把 token 写入文件、Git remote 或日志。
 - 构建产物必须位于 `dist\DeepSeek Translation Studio\DeepSeek Translation Studio.exe`。
 - 剥离版构建产物必须位于 `dist\DeepSeek Conversation Capture\DeepSeek Conversation Capture.exe`。
 - Web 模式打包产物必须同时包含 `_internal\playwright\driver\package\.local-browsers\chromium-*`，否则 exe 可以打开但无法启动 Playwright 浏览器。
