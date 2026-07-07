@@ -35,12 +35,12 @@ function Get-GitCredentialManagerToken {
         return $null
     }
 
-    $passwordLine = $credential | Where-Object { $_ -like "password=*" } | Select-Object -First 1
-    if ([string]::IsNullOrWhiteSpace($passwordLine)) {
+    $credentialText = ($credential | Out-String)
+    if ($credentialText -notmatch "(?m)^password=(.+)$") {
         return $null
     }
 
-    $token = $passwordLine.Substring("password=".Length)
+    $token = $Matches[1].Trim()
     if ([string]::IsNullOrWhiteSpace($token)) {
         return $null
     }
