@@ -32,6 +32,8 @@
 
 ## Quick Start
 
+For first-time Web mode usage, sign in to DeepSeek manually when the browser window opens.
+
 1. Install Python 3.12 or newer, create a virtual environment, and install the project dependencies.
 
 ```powershell
