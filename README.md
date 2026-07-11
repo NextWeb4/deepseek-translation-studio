@@ -57,7 +57,6 @@ python conversation_main.py
 4. For Web mode, sign in manually when the DeepSeek page opens the first time. The main app stores its browser profile under `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile`; the standalone capture app uses `%LOCALAPPDATA%\DeepSeekConversationCapture` instead.
 
 5. For API mode, configure the API key, base URL, and model in the UI, or set `DEEPSEEK_API_KEY`, `DEEPSEEK_API_BASE`, and `DEEPSEEK_MODEL` before starting `python main.py`.
-
 ## 已实现功能
 
 - PySide6 主窗口
