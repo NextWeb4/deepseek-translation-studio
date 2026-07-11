@@ -30,6 +30,33 @@
 
 `DeepSeek Conversation Capture` is the standalone stripped edition for everyday DeepSeek Web conversations. It keeps prompt sending, visible answer capture, automatic continuation after truncation, TXT/Markdown export, and Web account switching, while removing API, SRT, and subtitle completion controls. Its runtime data is isolated from the main app.
 
+## Quick Start
+
+1. Install Python 3.12 or newer, create a virtual environment, and install the project dependencies.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+2. Install the Playwright Chromium browser used by DeepSeek Web mode.
+
+```powershell
+python -m playwright install chromium
+```
+
+3. Start the full translation studio or the standalone conversation capture app.
+
+```powershell
+python main.py
+python conversation_main.py
+```
+
+4. For Web mode, sign in manually when the DeepSeek page opens the first time. The main app stores its browser profile under `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile`; the standalone capture app uses `%LOCALAPPDATA%\DeepSeekConversationCapture` instead.
+
+5. For API mode, configure the API key, base URL, and model in the UI, or set `DEEPSEEK_API_KEY`, `DEEPSEEK_API_BASE`, and `DEEPSEEK_MODEL` before starting `python main.py`.
 ## 已实现功能
 
 - PySide6 主窗口
