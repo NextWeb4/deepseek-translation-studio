@@ -6,9 +6,9 @@ import scripts.build_exe as build_exe
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-AUTHOR_NAME = "HaoXiang Hwang"
+AUTHOR_NAME = "HaoXiang Huang"
 AUTHOR_EMAIL = "didadida1688@gmail.com"
-AUTHOR_URL = "https://Nextweb4.github.io/"
+AUTHOR_URL = "https://nextweb4.github.io/"
 
 
 def test_author_identity_is_hardcoded_in_release_metadata() -> None:

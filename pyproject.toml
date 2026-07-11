@@ -2,6 +2,7 @@
 name = "deepseek-translation-studio"
 version = "0.1.0"
 description = "DeepSeek Translation Studio MVP desktop application."
+authors = [{ name = "HaoXiang Huang", email = "didadida1688@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
     "PySide6>=6.7",
@@ -13,3 +14,6 @@ dependencies = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+[project.urls]
+Homepage = "https://nextweb4.github.io/"
+Repository = "https://github.com/NextWeb4/deepseek-translation-studio"

@@ -6,7 +6,7 @@
 
 仓库同时提供一个剥离版独立软件：`DeepSeek Conversation Capture`（深度对话捕获器）。它只保留日常提示词发送、DeepSeek Web 可见回答捕获、截断后自动继续生成、TXT/Markdown 导出和 Web 账号切换，不显示 API、SRT 或字幕补译入口。
 
-署名信息：HaoXiang Hwang，邮箱 <didadida1688@gmail.com>，个人网址 <https://Nextweb4.github.io/>。主窗口、exe 版本信息、portable 包和 MSI 安装包均包含该署名信息。
+署名信息：HaoXiang Huang，邮箱 <didadida1688@gmail.com>，个人网址 <https://nextweb4.github.io/>。主窗口、exe 版本信息、portable 包和 MSI 安装包均包含该署名信息。
 
 ## 图文简介 / Illustrated Overview
 
@@ -333,3 +333,8 @@ pytest
 关键配置：`scripts/build_exe.py` 中的 `--windowed`、`--icon`、`--version-file`、`--add-data`、`--hidden-import playwright.async_api`；并将本机 `%LOCALAPPDATA%\ms-playwright` 下的 `chromium-*`、`ffmpeg-*`、`winldd-*` 复制到打包产物的 `.local-browsers`。  
 联网变化：无新增运行期联网行为；Playwright 初始化命令会下载 Chromium；首次构建 MSI 时脚本会下载 WiX Toolset 3.14 binaries 到 `.build_tools`。  
 许可证风险：PyInstaller 许可证带 special exception；WiX Toolset 为 Microsoft Reciprocal License；PySide6 仍需按 LGPL/GPL/商业许可评估分发方式。
+## License / 许可证
+
+中文：当前未发现 LICENSE 文件。
+
+English: No LICENSE file was detected.
