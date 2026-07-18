@@ -29,7 +29,8 @@
 - Do not package `chromium_headless_shell-*`; do not copy only the EXE; do not commit `build/`, `dist/`, or `.build_tools/`.
 
 ## 5. Code style
-
+- Keep the opening centered language badge row byte-for-byte identical across `README.md`, `README.zh-CN.md`, and `README.ja.md`; preserve the Shields URLs and native labels `English`, `简体中文`, and `日本語`.
+- Keep the three README documents in the same section order with matching commands, paths, versions, links, images, numeric facts, and code fences; translate prose and headings naturally.
 - Keep type annotations on core classes and cross-module functions; use four-space Python indentation and clear user-facing errors.
 - No lint/format command was found in the current repository; add and document one before claiming a lint/format gate.
 - Prefer the standard library for new work. Any new dependency requires synchronized `requirements.txt`, `pyproject.toml`, README, license, packaging-size, network, and rollback notes.
@@ -64,7 +65,8 @@
 - The final report states dependency, license, network, packaging, architecture, and unresolved-risk changes.
 
 ## 9. Review criteria
-
+- Confirm the three opening language badge rows are identical and render the labels inside SVG images rather than browser-translatable text.
+- Compare all three README versions for matching facts, section order, commands, paths, links, images, numbers, and code fences.
 - Review task-mode propagation, capture baselines, visible-input verification, selector safety, cancellation, stop cleanup, and UI-thread isolation.
 - For SRT changes, cover sparse output, large internal gaps, wrong numbering with matching timecodes, repeated source copies, unchanged short symbols, incomplete timecodes, multiple answer blocks, refusal text, and footer removal.
 - For performance, ensure one DOM collection per polling cycle and avoid rereading the full SQLite version history after every capture.

@@ -1,4 +1,8 @@
-[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0969da?style=flat-square" alt="English"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-c8102e?style=flat-square" alt="简体中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-8250df?style=flat-square" alt="日本語"></a>
+</p>
 
 # DeepSeek Translation Studio
 
@@ -187,6 +191,13 @@ The script targets `NextWeb4/deepseek-translation-studio` and tag `v0.1.0`; cred
 | `src/config/` | Constants and runtime settings |
 | `tests/` | pytest regression suites |
 | `scripts/` | Browser setup, application packaging, and GitHub release publication |
+
+## Maintenance and Contributions
+
+- Start with [the development guide](docs/DEVELOPMENT.md) and [security policy](SECURITY.md). Keep UI work in `src/ui/`, orchestration in `src/services/`, Web/API integration in `src/engines/`, and persistence in `src/database/`.
+- Changes to DeepSeek selectors, visible-answer filtering, task-mode routing, SRT coverage, continuation, cancellation, or profile rotation need focused tests that reproduce the affected boundary.
+- Run `pytest` and the applicable smoke modes before review. Packaging changes must rebuild both applications and verify the complete folders, bundled Chromium, MSI files, portable ZIPs, and release metadata.
+- Keep all three README versions synchronized. Because this repository does not declare a project license, dependency notices do not grant permission to redistribute the project itself.
 
 ## Not Implemented
 

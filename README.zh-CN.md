@@ -1,4 +1,8 @@
-[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+<p align="center">
+  <a href="README.md"><img src="https://img.shields.io/badge/English-0969da?style=flat-square" alt="English"></a>
+  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-c8102e?style=flat-square" alt="简体中文"></a>
+  <a href="README.ja.md"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-8250df?style=flat-square" alt="日本語"></a>
+</p>
 
 # DeepSeek Translation Studio
 
@@ -187,6 +191,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 | `src/config/` | 常量与运行设置 |
 | `tests/` | pytest 回归测试 |
 | `scripts/` | 浏览器安装、应用打包和 GitHub Release 发布 |
+
+## 维护与贡献
+
+- 请先阅读[开发指南](docs/DEVELOPMENT.md)和[安全策略](SECURITY.md)。界面工作放在 `src/ui/`，流程编排放在 `src/services/`，Web/API 集成放在 `src/engines/`，持久化放在 `src/database/`。
+- 修改 DeepSeek Selector、可见回答过滤、任务模式路由、SRT 覆盖率、续写、取消或 Profile 轮换时，需要用针对性测试复现对应边界。
+- Review 前运行 `pytest` 和适用的冒烟模式。打包修改必须重建两个应用，并检查完整目录、随包 Chromium、MSI、便携 ZIP 和发布元数据。
+- 三份 README 必须同步。由于仓库未声明项目许可证，依赖组件的许可声明并不等于已经授权再分发本项目。
 
 ## 尚未实现
 
