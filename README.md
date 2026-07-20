@@ -67,11 +67,24 @@ python conversation_main.py
 
 For first-time Web use, sign in manually when DeepSeek opens. Automatic login, CAPTCHA bypass, and access-control circumvention are outside the project scope.
 
+### Translation or SRT task
+
+1. Start the full studio, choose the translation/SRT task mode, and select Web or API as the engine.
+2. Choose a prompt template, confirm that editable templates retain `{{TEXT}}`, and review the assembled prompt before sending.
+3. In Web mode, sign in manually and let the app capture only the visible answer. In API mode, configure the key, base URL, and model before testing the connection.
+4. For SRT input, monitor `covered/total` and resolve any reported gaps before treating the result as complete.
+5. Review the saved history record, then export TXT, Markdown, or SRT as appropriate.
+
+### General conversation capture
+
+Use the general-capture task in the full studio, or start `conversation_main.py` for the focused edition. The focused edition keeps Web capture, continuation, history, and TXT/Markdown export while isolating its profile and database from the full studio.
+
 ## Web Mode
 
 Web mode uses a Playwright persistent context and captures only text already visible in the page DOM. It does not rely on the clipboard or hidden API responses.
 
 - The full studio stores its browser profile under `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile`.
+- `DEEPSEEK_WEB_URL` overrides the default DeepSeek Web page. A custom URL still requires compatible visible DOM and controls; the setting alone does not prove compatibility.
 - “Switch Web account” moves the current profile into `browser_profile_backups` and creates a fresh profile. It is disabled while a task is running.
 - Visible mutations and snapshots are recorded in `web_capture_versions`; successful continuation clicks update `history.continue_click_count`.
 - The engine recognizes visible `继续生成`, `继续`, `Continue`, and `Continue generating` controls only after a safe truncation state. It does not click login, registration, payment, deletion, or unrelated “continue” controls.
@@ -198,6 +211,7 @@ The script targets `NextWeb4/deepseek-translation-studio` and tag `v0.1.0`; cred
 - Changes to DeepSeek selectors, visible-answer filtering, task-mode routing, SRT coverage, continuation, cancellation, or profile rotation need focused tests that reproduce the affected boundary.
 - Run `pytest` and the applicable smoke modes before review. Packaging changes must rebuild both applications and verify the complete folders, bundled Chromium, MSI files, portable ZIPs, and release metadata.
 - Keep all three README versions synchronized. Because this repository does not declare a project license, dependency notices do not grant permission to redistribute the project itself.
+- Resolve the current author-name discrepancy before release: `pyproject.toml` and release documentation use “HaoXiang Huang”, while `SECURITY.md` uses “HaoXiang Hwang”.
 
 ## Not Implemented
 

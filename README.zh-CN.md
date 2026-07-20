@@ -23,17 +23,17 @@
 
 ### DeepSeek Translation Studio
 
-- PySide6 工作台包含原文编辑器、Prompt 模板、可编辑前后缀、最终 Prompt 预览、结果区、历史、日志和深色模式。
-- 默认使用 DeepSeek Web，可切换 Web 与 OpenAI-compatible API 模式。
+- PySide6 工作台包含原文编辑器、提示词模板、可编辑前后缀、最终提示词预览、结果区、历史、日志和深色模式。
+- 默认使用 DeepSeek Web，可切换 Web 与 OpenAI 兼容 API 模式。
 - 支持“翻译 / SRT 自动”和“通用对话捕获”两种任务模式。
-- 使用 SQLite 保存 Prompt 模板、历史记录和 Web 捕获版本。
+- 使用 SQLite 保存提示词模板、历史记录和 Web 捕获版本。
 - 支持 TXT、Markdown 和 SRT 导出；SRT 仅写译文并使用 UTF-8 BOM。
 - API 模式可以通过 `{API Base URL}/models` 获取模型和测试凭据，不发起 chat completion 请求。
 
 ### DeepSeek Conversation Capture
 
 - 从 `conversation_main.py` 启动，请求固定为 `engine = web` 和 `task_mode = general_capture`。
-- 保留 Prompt 发送、Web 可见回答捕获、停止整理、截断后自动继续、账号 Profile 切换、历史和 TXT/Markdown 导出。
+- 保留提示词发送、Web 可见回答捕获、停止整理、截断后自动继续、账号配置切换、历史和 TXT/Markdown 导出。
 - 不包含 API 设置、任务模式选择、SRT 导出或字幕补译控件。
 - 使用独立的 `%LOCALAPPDATA%\DeepSeekConversationCapture` 数据目录，不与完整工作台混用状态。
 
@@ -67,13 +67,26 @@ python conversation_main.py
 
 第一次使用 Web 模式时，请在 DeepSeek 页面打开后手动登录。自动登录、绕过 CAPTCHA 或访问控制不属于本项目范围。
 
+### 翻译或 SRT 任务
+
+1. 启动完整工作台，选择翻译/SRT 任务模式，并选择 Web 或 API 引擎。
+2. 选择提示词模板，确认可编辑模板保留 `{{TEXT}}`，并在发送前检查组装后的提示词。
+3. Web 模式下手动登录，应用只捕获页面可见回答；API 模式下先配置密钥、基础 URL 和模型，再测试连接。
+4. 处理 SRT 时观察 `已覆盖/总数`，在把结果视为完成前处理所有报告的缺口。
+5. 检查保存的历史记录，再按需要导出 TXT、Markdown 或 SRT。
+
+### 通用对话捕获
+
+可以在完整工作台中选择通用对话捕获，也可以启动 `conversation_main.py` 使用专用版本。专用版保留 Web 捕获、续写、历史和 TXT/Markdown 导出，同时把浏览器配置与数据库和完整工作台隔离。
+
 ## Web 模式
 
 Web 模式使用 Playwright persistent context，只捕获页面 DOM 中已经显示的文本，不依赖剪贴板，也不读取隐藏 API 响应。
 
-- 完整工作台的浏览器 Profile 位于 `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile`。
-- “切换 Web 账号”会把当前 Profile 移到 `browser_profile_backups` 并创建新 Profile；任务运行时禁止切换。
-- 可见 Mutation 与 Snapshot 写入 `web_capture_versions`；只有成功点击续写后才更新 `history.continue_click_count`。
+- 完整工作台的浏览器配置位于 `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile`。
+- `DEEPSEEK_WEB_URL` 可以覆盖默认 DeepSeek Web 页面。自定义 URL 仍必须具有兼容的可见 DOM 与控件；仅设置变量不能证明兼容性。
+- “切换 Web 账号”会把当前配置移到 `browser_profile_backups` 并创建新配置；任务运行时禁止切换。
+- 可见变化与快照写入 `web_capture_versions`；只有成功点击续写后才更新 `history.continue_click_count`。
 - 引擎只会在安全的截断状态下识别可见的 `继续生成`、`继续`、`Continue` 和 `Continue generating` 控件；不会点击登录、注册、付费、删除或无关的“继续”。
 - 通用对话捕获即使收到 SRT 结构输入，也按普通对话处理，不启用 SRT 清理或完成判定。
 
@@ -88,12 +101,12 @@ DeepSeek 显示“服务器繁忙”且出现继续控件时，引擎约每 180 
 - 只有覆盖全部源字幕且没有内部缺口才算完成；UI 显示 `已覆盖/总数`。
 - 尾部截断优先在当前对话续译。大块内部缺口从第一个缺失区重新续译，小缺口在尾部完成后按清单补译。
 - 当前对话达到续译上限后，服务会先重新计算实际覆盖率，再打开新页面只补缺失字幕。
-- 拒答、思考过程、需求分析、网页控件和 DeepSeek 页脚不会进入最终 SRT；不完整结果以 warning 状态保存，不能伪装成完成。
-- 用户关闭浏览器会取消任务，但保留已经捕获的有效文本；点击“停止”会先请求网页停止，再整理当前 partial 结果。
+- 拒答、思考过程、需求分析、网页控件和 DeepSeek 页脚不会进入最终 SRT；不完整结果以警告状态保存，不能伪装成完成。
+- 用户关闭浏览器会取消任务，但保留已经捕获的有效文本；点击“停止”会先请求网页停止，再整理当前不完整结果。
 
 ## API 模式
 
-可以在 UI 中配置 API Key、Base URL 和模型，也可以在启动完整工作台前设置默认值：
+可以在 UI 中配置 API 密钥、基础 URL 和模型，也可以在启动完整工作台前设置默认值：
 
 ```powershell
 $env:DEEPSEEK_API_KEY="your-key"
@@ -102,11 +115,11 @@ $env:DEEPSEEK_MODEL="deepseek-chat"
 python main.py
 ```
 
-API Key 不会写入历史或日志。模型列表和连接测试在 PySide6 主线程之外执行，并且只访问 `/models`。
+API 密钥不会写入历史或日志。模型列表和连接测试在 PySide6 主线程之外执行，并且只访问 `/models`。
 
-## Prompt 与数据
+## 提示词与数据
 
-Prompt 模板从 `src/resources/default_prompts.json` 初始化并保存到 SQLite。可编辑模板必须包含：
+提示词模板从 `src/resources/default_prompts.json` 初始化并保存到 SQLite。可编辑模板必须包含：
 
 ```text
 {{TEXT}}
@@ -125,7 +138,7 @@ $env:DST_APP_DATA_DIR="D:\runtime\translation-studio"
 $env:DCC_APP_DATA_DIR="D:\runtime\conversation-capture"
 ```
 
-禁止提交 API Key、Authorization Header、Cookie、SQLite 数据库、日志、浏览器 Profile 或下载的构建工具。
+禁止提交 API 密钥、Authorization 请求头、Cookie、SQLite 数据库、日志、浏览器配置或下载的构建工具。
 
 ## 测试
 
@@ -133,7 +146,7 @@ $env:DCC_APP_DATA_DIR="D:\runtime\conversation-capture"
 pytest
 ```
 
-仓库包含 UI/Service 行为、捕获过滤、浏览器 Profile、API 请求、导出、Prompt/历史服务、取消以及大量 SRT 续译与合并边界的测试。当前未发现 lint 或 format 命令。
+仓库包含 UI/服务行为、捕获过滤、浏览器配置、API 请求、导出、提示词/历史服务、取消以及大量 SRT 续译与合并边界的测试。当前未发现 lint 或 format 命令。
 
 入口还提供以下冒烟模式：
 
@@ -176,7 +189,7 @@ dist\packages\DeepSeek Conversation Capture-0.1.0-portable.zip
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_release.ps1
 ```
 
-脚本以 `NextWeb4/deepseek-translation-studio` 和 `v0.1.0` 为目标，只在运行时读取凭据，不写入仓库、Remote 或日志。
+脚本以 `NextWeb4/deepseek-translation-studio` 和 `v0.1.0` 为目标，只在运行时读取凭据，不写入仓库、远端或日志。
 
 ## 项目结构
 
@@ -184,10 +197,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 | --- | --- |
 | `main.py`、`conversation_main.py` | 完整版与剥离版入口 |
 | `src/ui/` | PySide6 窗口、Widget 和主题 |
-| `src/services/` | 翻译编排、捕获、SRT 合并、Profile、Prompt、历史和导出 |
+| `src/services/` | 翻译编排、捕获、SRT 合并、配置、提示词、历史和导出 |
 | `src/engines/` | DeepSeek API 与 Playwright Web 引擎 |
-| `src/database/` | SQLite Schema、初始化、迁移和 Repository |
-| `src/models/` | Prompt、历史和任务模型 |
+| `src/database/` | SQLite 架构、初始化、迁移和仓储 |
+| `src/models/` | 提示词、历史和任务模型 |
 | `src/config/` | 常量与运行设置 |
 | `tests/` | pytest 回归测试 |
 | `scripts/` | 浏览器安装、应用打包和 GitHub Release 发布 |
@@ -195,9 +208,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 ## 维护与贡献
 
 - 请先阅读[开发指南](docs/DEVELOPMENT.md)和[安全策略](SECURITY.md)。界面工作放在 `src/ui/`，流程编排放在 `src/services/`，Web/API 集成放在 `src/engines/`，持久化放在 `src/database/`。
-- 修改 DeepSeek Selector、可见回答过滤、任务模式路由、SRT 覆盖率、续写、取消或 Profile 轮换时，需要用针对性测试复现对应边界。
-- Review 前运行 `pytest` 和适用的冒烟模式。打包修改必须重建两个应用，并检查完整目录、随包 Chromium、MSI、便携 ZIP 和发布元数据。
+- 修改 DeepSeek 选择器、可见回答过滤、任务模式路由、SRT 覆盖率、续写、取消或配置轮换时，需要用针对性测试复现对应边界。
+- 审查前运行 `pytest` 和适用的冒烟模式。打包修改必须重建两个应用，并检查完整目录、随包 Chromium、MSI、便携 ZIP 和发布元数据。
 - 三份 README 必须同步。由于仓库未声明项目许可证，依赖组件的许可声明并不等于已经授权再分发本项目。
+- 发布前必须解决当前作者姓名拼写冲突：`pyproject.toml` 和发布文档使用“HaoXiang Huang”，而 `SECURITY.md` 使用“HaoXiang Hwang”。
 
 ## 尚未实现
 

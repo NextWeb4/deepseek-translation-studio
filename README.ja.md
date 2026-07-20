@@ -10,7 +10,7 @@ DeepSeek API/Web 翻訳、長い SRT の継続翻訳、表示済み回答の取�
 
 ![最終コミット](https://img.shields.io/github/last-commit/NextWeb4/deepseek-translation-studio?style=flat-square)
 ![リポジトリサイズ](https://img.shields.io/github/repo-size/NextWeb4/deepseek-translation-studio?style=flat-square)
-![GitHub Stars](https://img.shields.io/github/stars/NextWeb4/deepseek-translation-studio?style=flat-square)
+![GitHub スター](https://img.shields.io/github/stars/NextWeb4/deepseek-translation-studio?style=flat-square)
 ![Python 3.12 以降](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 
 ![DeepSeek Translation Studio メインウィンドウ](docs/images/deepseek-translation-studio.png)
@@ -67,11 +67,24 @@ python conversation_main.py
 
 Web モードの初回利用時は、DeepSeek のページが開いたら手動でサインインしてください。自動ログイン、CAPTCHA、アクセス制御の回避は対象外です。
 
+### 翻訳または SRT タスク
+
+1. フル版を起動し、翻訳/SRT タスクモードと Web または API エンジンを選びます。
+2. プロンプトテンプレートを選び、編集可能なテンプレートに `{{TEXT}}` が残っていることと、送信前の組み立て結果を確認します。
+3. Web モードでは手動でサインインし、画面に表示された回答だけを取得します。API モードではキー、ベース URL、モデルを設定してから接続を確認します。
+4. SRT では `covered/total` を確認し、報告された欠落を解消するまで完了として扱わないでください。
+5. 保存された履歴を確認し、必要に応じて TXT、Markdown、SRT へ出力します。
+
+### 一般会話のキャプチャ
+
+フル版で一般会話キャプチャを選ぶか、専用版の `conversation_main.py` を起動します。専用版には Web キャプチャ、継続生成、履歴、TXT/Markdown 出力があり、ブラウザプロファイルとデータベースはフル版から分離されます。
+
 ## Web モード
 
 Web モードは Playwright の永続コンテキストを使用し、ページ DOM に実際に表示されたテキストだけを取得します。クリップボードや非表示 API 応答には依存しません。
 
 - フル版のブラウザプロファイルは `%LOCALAPPDATA%\DeepSeekTranslationStudio\browser_profile` に保存されます。
+- `DEEPSEEK_WEB_URL` で既定の DeepSeek Web ページを変更できます。変更先でも表示 DOM と操作部品の互換性が必要であり、変数を設定しただけでは互換性を保証できません。
 - 「Switch Web account」は現在のプロファイルを `browser_profile_backups` に移して新しいプロファイルを作ります。タスク実行中は利用できません。
 - 表示内容の変更とスナップショットは `web_capture_versions` に保存され、継続ボタンを実際にクリックできた場合だけ `history.continue_click_count` が増えます。
 - 安全な出力途切れ状態でのみ、表示されている `继续生成`、`继续`、`Continue`、`Continue generating` を認識します。ログイン、登録、決済、削除、無関係な continue はクリックしません。
@@ -93,7 +106,7 @@ DeepSeek がサーバービジーを表示し継続操作が現れた場合、�
 
 ## API モード
 
-API Key、Base URL、モデルは UI で設定するか、フル版の起動前に既定値を設定します。
+API キー、Base URL、モデルは UI で設定するか、フル版の起動前に既定値を設定します。
 
 ```powershell
 $env:DEEPSEEK_API_KEY="your-key"
@@ -102,9 +115,9 @@ $env:DEEPSEEK_MODEL="deepseek-chat"
 python main.py
 ```
 
-API Key は履歴やログに保存されません。モデル一覧と接続テストは PySide6 メインスレッド外で実行し、`/models` だけを利用します。
+API キーは履歴やログに保存されません。モデル一覧と接続テストは PySide6 メインスレッド外で実行し、`/models` だけを利用します。
 
-## Prompt とデータ
+## プロンプトとデータ
 
 プロンプトテンプレートは `src/resources/default_prompts.json` から初期化して SQLite に保存します。編集するテンプレートには次のプレースホルダーが必要です。
 
@@ -125,7 +138,7 @@ $env:DST_APP_DATA_DIR="D:\runtime\translation-studio"
 $env:DCC_APP_DATA_DIR="D:\runtime\conversation-capture"
 ```
 
-API Key、Authorization ヘッダー、Cookie、SQLite DB、ログ、ブラウザプロファイル、ダウンロードしたビルドツールをコミットしないでください。
+API キー、Authorization ヘッダー、Cookie、SQLite DB、ログ、ブラウザプロファイル、ダウンロードしたビルドツールをコミットしないでください。
 
 ## テスト
 
@@ -198,6 +211,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 - DeepSeek のセレクター、表示済み回答のフィルタリング、タスクモードの振り分け、SRT カバレッジ、継続生成、キャンセル、プロファイル切り替えを変更する場合は、対象の境界を再現するテストが必要です。
 - レビュー前に `pytest` と該当するスモークテストを実行してください。パッケージ変更では両アプリを再ビルドし、フォルダー一式、同梱 Chromium、MSI、ポータブル ZIP、リリースメタデータを確認します。
 - 3 言語の README は常に同期してください。このリポジトリはプロジェクト自体のライセンスを宣言していないため、依存コンポーネントの通知だけではプロジェクト再配布の許可になりません。
+- リリース前に作者名の不一致を解消してください。`pyproject.toml` とリリース文書では「HaoXiang Huang」、`SECURITY.md` では「HaoXiang Hwang」と記載されています。
 
 ## 未実装
 

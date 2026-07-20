@@ -81,3 +81,4 @@
 - Long SRT output can pause, repeat source text, skip internal blocks, or expose reasoning/footer text; length and highest number are insufficient completion checks.
 - PySide6, Playwright Chromium, PyInstaller, and MSI packaging create large artifacts and license obligations.
 - SQLite writes cross threads; repositories must keep short connection lifetimes.
+- Author identity is inconsistent: `pyproject.toml` and release documentation use “HaoXiang Huang”, while `SECURITY.md` uses “HaoXiang Hwang”; release metadata must not be regenerated until the owner resolves the spelling.
