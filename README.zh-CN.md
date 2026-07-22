@@ -219,9 +219,7 @@ OCR、PDF 翻译、DOCX 批量翻译、翻译记忆库、多模型 Provider、�
 
 ## 联系方式
 
-- HaoXiang Huang
-- [Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
-- <https://nextweb4.github.io/>
+[Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
 
 ## 许可证
 

@@ -219,9 +219,7 @@ OCR、PDF 翻訳、DOCX 一括翻訳、翻訳メモリ、複数モデルプロ�
 
 ## 連絡先
 
-- HaoXiang Huang
-- [Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
-- <https://nextweb4.github.io/>
+[Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
 
 ## ライセンス
 
