@@ -217,6 +217,12 @@ The script targets `NextWeb4/deepseek-translation-studio` and tag `v0.1.0`; cred
 
 OCR, PDF translation, DOCX batch translation, translation memory, multiple model providers, a complex theme system, and a plugin system are not implemented.
 
+## Contact
+
+- HaoXiang Huang
+- [Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
+- <https://nextweb4.github.io/>
+
 ## License
 
 No `LICENSE` file was found in the audited repository. Dependency distribution obligations still apply: PySide6 licensing must be evaluated for distribution; Playwright is Apache-2.0; PyInstaller uses GPL-2.0-or-later with its bootloader exception; WiX 3.14 uses the Microsoft Reciprocal License.

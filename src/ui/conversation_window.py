@@ -1,3 +1,6 @@
+
+
+
 from __future__ import annotations
 
 import asyncio
@@ -233,7 +236,7 @@ class ConversationWindow(QMainWindow):
         title_label.setObjectName("brandTitle")
         author_label = QLabel(
             '署名 HaoXiang Huang · '
-            '<a href="mailto:didadida1688@gmail.com">didadida1688@gmail.com</a> · '
+            '<a href="mailto:Rays688888@Gmail.com">Rays688888@Gmail.com</a> · '
             '<a href="https://nextweb4.github.io/">Nextweb4.github.io</a>'
         )
         author_label.setObjectName("authorLabel")

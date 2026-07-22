@@ -217,6 +217,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 
 OCR、PDF 翻译、DOCX 批量翻译、翻译记忆库、多模型 Provider、复杂主题系统和插件系统尚未实现。
 
+## 联系方式
+
+- HaoXiang Huang
+- [Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
+- <https://nextweb4.github.io/>
+
 ## 许可证
 
 审计时未发现 `LICENSE` 文件。分发时仍需遵守依赖许可：PySide6 的分发许可必须单独评估；Playwright 为 Apache-2.0；PyInstaller 为 GPL-2.0-or-later 并带 Bootloader Exception；WiX 3.14 使用 Microsoft Reciprocal License。

@@ -1,3 +1,4 @@
+
 # Security / 安全说明
 
 ## 中文
@@ -18,7 +19,7 @@
 官方署名信息固定为：
 
 - Author: HaoXiang Hwang
-- Email: <didadida1688@gmail.com>
+- Email: <Rays688888@Gmail.com>
 - Website: <https://Nextweb4.github.io/>
 
 这些信息写入窗口、README、exe version info、ABOUT.html、portable 包和 MSI 属性。修改前必须同步更新测试并经过人工确认。
@@ -41,7 +42,7 @@ Release exe, MSI, and portable zip files are uploaded only as GitHub Release ass
 Official identity is fixed as:
 
 - Author: HaoXiang Hwang
-- Email: <didadida1688@gmail.com>
+- Email: <Rays688888@Gmail.com>
 - Website: <https://Nextweb4.github.io/>
 
 The identity is embedded in the windows, README, exe version info, ABOUT.html, portable packages, and MSI metadata. Any change must update tests and be explicitly reviewed.

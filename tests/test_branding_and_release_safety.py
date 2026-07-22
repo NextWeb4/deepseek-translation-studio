@@ -1,3 +1,6 @@
+
+
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -7,7 +10,7 @@ import scripts.build_exe as build_exe
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_NAME = "HaoXiang Huang"
-AUTHOR_EMAIL = "didadida1688@gmail.com"
+AUTHOR_EMAIL = "Rays688888@Gmail.com"
 AUTHOR_URL = "https://nextweb4.github.io/"
 
 

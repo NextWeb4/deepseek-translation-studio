@@ -217,6 +217,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\publish_github_relea
 
 OCR、PDF 翻訳、DOCX 一括翻訳、翻訳メモリ、複数モデルプロバイダー、複雑なテーマシステム、プラグインシステムは未実装です。
 
+## 連絡先
+
+- HaoXiang Huang
+- [Rays688888@Gmail.com](mailto:Rays688888@Gmail.com)
+- <https://nextweb4.github.io/>
+
 ## ライセンス
 
 監査対象には `LICENSE` がありませんでした。ただし依存コンポーネントの配布条件は適用されます。PySide6 の配布ライセンスは個別確認が必要です。Playwright は Apache-2.0、PyInstaller は bootloader exception 付き GPL-2.0-or-later、WiX 3.14 は Microsoft Reciprocal License です。

@@ -1,3 +1,6 @@
+
+
+
 from __future__ import annotations
 
 import hashlib
@@ -18,7 +21,7 @@ APP_NAME = "DeepSeek Translation Studio"
 CONVERSATION_APP_NAME = "DeepSeek Conversation Capture"
 APP_VERSION = "0.1.0"
 AUTHOR_NAME = "HaoXiang Huang"
-AUTHOR_EMAIL = "didadida1688@gmail.com"
+AUTHOR_EMAIL = "Rays688888@Gmail.com"
 AUTHOR_URL = "https://nextweb4.github.io/"
 UPGRADE_CODE = "8f91d388-8222-5d29-9221-3fa454bfa8f0"
 CONVERSATION_UPGRADE_CODE = "9a611d9e-6a59-5b3d-b8e5-72e4e3b69f79"
