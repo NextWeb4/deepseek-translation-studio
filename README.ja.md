@@ -223,4 +223,6 @@ OCR、PDF 翻訳、DOCX 一括翻訳、翻訳メモリ、複数モデルプロ�
 
 ## ライセンス
 
-監査対象には `LICENSE` がありませんでした。ただし依存コンポーネントの配布条件は適用されます。PySide6 の配布ライセンスは個別確認が必要です。Playwright は Apache-2.0、PyInstaller は bootloader exception 付き GPL-2.0-or-later、WiX 3.14 は Microsoft Reciprocal License です。
+[LICENSE](LICENSE) を参照してください。これは権利および由来に関する通知であり、オープンソースライセンスではありません。プロジェクト独自の資料を使用、複製、変更、配備、再配布する許可は付与されません。第三者資料にはそれぞれの権利と条件が適用されます。
+
+ただし依存コンポーネントの配布条件は適用されます。PySide6 の配布ライセンスは個別確認が必要です。Playwright は Apache-2.0、PyInstaller は bootloader exception 付き GPL-2.0-or-later、WiX 3.14 は Microsoft Reciprocal License です。

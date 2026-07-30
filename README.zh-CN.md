@@ -223,4 +223,6 @@ OCR、PDF 翻译、DOCX 批量翻译、翻译记忆库、多模型 Provider、�
 
 ## 许可证
 
+请参阅 [LICENSE](LICENSE)。该文件是权利与来源声明，并非开源许可证；它不授予使用、复制、修改、部署或再分发项目自有材料的许可。第三方材料仍受其各自权利与条款约束。
+
 审计时未发现 `LICENSE` 文件。分发时仍需遵守依赖许可：PySide6 的分发许可必须单独评估；Playwright 为 Apache-2.0；PyInstaller 为 GPL-2.0-or-later 并带 Bootloader Exception；WiX 3.14 使用 Microsoft Reciprocal License。

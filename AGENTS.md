@@ -29,6 +29,7 @@
 - Do not package `chromium_headless_shell-*`; do not copy only the EXE; do not commit `build/`, `dist/`, or `.build_tools/`.
 
 ## 5. Code style
+- The root `LICENSE` is a rights and provenance notice, not an open-source license. Preserve its no-grant language, third-party carve-out, rights holder, and exact contact address; do not replace it with an SPDX license without explicit authorization.
 - Keep the opening centered language badge row byte-for-byte identical across `README.md`, `README.zh-CN.md`, and `README.ja.md`; preserve the Shields URLs and native labels `English`, `简体中文`, and `日本語`.
 - Keep the three README documents in the same section order with matching commands, paths, versions, links, images, numeric facts, and code fences; translate prose and headings naturally.
 - Keep type annotations on core classes and cross-module functions; use four-space Python indentation and clear user-facing errors.
